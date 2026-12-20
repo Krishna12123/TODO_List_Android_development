@@ -3,7 +3,6 @@ package com.example.mvvmarchitecture.viewmodel
 import android.app.Application
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.viewmodel.CreationExtras
 
 @Suppress("UNCHECKED_CAST")
 class TaskViewModelFactory(
@@ -18,3 +17,5 @@ class TaskViewModelFactory(
 
     }
 }
+
+
