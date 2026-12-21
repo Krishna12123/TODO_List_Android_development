@@ -5,7 +5,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -50,7 +52,8 @@ fun TodoListScreen(viewmodel: TaskViewModel){
     Scaffold(
         floatingActionButton ={
             ExtendedFloatingActionButton(
-                onClick = { },
+                onClick = { TaskToEdit = null
+                          showEditDailog = true},
                 shape = RoundedCornerShape(20.dp),
                 containerColor = darkGray,
                 contentColor = Color.White,
@@ -80,11 +83,11 @@ fun TodoListScreen(viewmodel: TaskViewModel){
                 color = darkGray
             )
             Text(
-                text = "${tasks.filter { it.isDone }.size} remaining today",
+                text = "${tasks.filter { !it.isDone }.size} remaining today",
                 color = Color.Gray,
                 modifier = Modifier.padding(horizontal = 24.dp)
             )
-
+            Spacer(modifier = Modifier.height(40.dp))
             if (tasks.isEmpty()) {
                 Box(
                     modifier = Modifier.fillMaxSize(),
@@ -96,7 +99,8 @@ fun TodoListScreen(viewmodel: TaskViewModel){
             else {
                 LazyColumn(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
-                    contentPadding = PaddingValues(bottom = 18.dp)
+                    contentPadding = PaddingValues(bottom = 18.dp),
+                    modifier = Modifier.padding(20.dp)
                 ) {
                     items(
 
@@ -122,5 +126,24 @@ fun TodoListScreen(viewmodel: TaskViewModel){
         }
 
 
+    }
+    if (showEditDailog ){
+        TaskEditorDialog(task = TaskToEdit,
+            onSave = { newName ->
+                if(TaskToEdit == null){
+                    viewmodel.addTask(TaskItem(taskName = newName, isDone = false))
+                } else {
+                    TaskToEdit?.let { currenttask->
+                        viewmodel.updateTask(currenttask.copy(taskName = newName))
+                    }
+                }
+                showEditDailog = false
+                TaskToEdit = null
+
+            },
+            onCancel = {
+                showEditDailog = false
+                TaskToEdit = null
+            })
     }
 }

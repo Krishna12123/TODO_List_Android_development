@@ -41,7 +41,7 @@ fun TodoItem(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(
-            if (item.isDone) Color.Red else Color.Green
+            if (item.isDone) Color.Red.copy(alpha = 0.4f) else Color.Green.copy(alpha = 0.4f)
         ),
         border = BorderStroke(width = 1.dp,Color.Gray)
     ) {
